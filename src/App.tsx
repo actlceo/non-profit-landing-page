@@ -86,7 +86,7 @@ export default function App() {
             <motion.a whileHover={{ y: -2 }} href="#commitment" className="text-foreground hover:text-primary transition-all duration-300">Our Commitment</motion.a>
             <motion.a whileHover={{ y: -2 }} href="#approach" className="text-foreground hover:text-primary transition-all duration-300">Our Approach</motion.a>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button asChild className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300"><a href="mailto:mentorhub.net@gmail.com">Join Us</a></Button>
+              <Button asChild className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Join Us</a></Button>
             </motion.div>
           </div>
         </div>
@@ -152,12 +152,12 @@ export default function App() {
               >
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button asChild size="lg" className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300">
-                    <a href="mailto:mentorhub.net@gmail.com"><Zap className="mr-2 h-4 w-4" />Become a Mentor</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com"><Zap className="mr-2 h-4 w-4" />Become a Mentor</a>
                   </Button>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button asChild variant="outline" size="lg" className="border-2 hover:bg-gradient-to-r hover:from-primary/5 hover:to-blue-500/5 transition-all duration-300">
-                    <a href="mailto:mentorhub.net@gmail.com">Find a Mentor</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Find a Mentor</a>
                   </Button>
                 </motion.div>
               </motion.div>
@@ -580,7 +580,7 @@ export default function App() {
                     </div>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button asChild className="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg hover:shadow-xl transition-all duration-300" size="lg">
-                        <a href="mailto:mentorhub.net@gmail.com">Become a Mentor</a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Become a Mentor</a>
                       </Button>
                     </motion.div>
                   </CardContent>
@@ -643,7 +643,7 @@ export default function App() {
                     </div>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button asChild className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-pink-600 hover:to-purple-500 shadow-lg hover:shadow-xl transition-all duration-300" size="lg">
-                        <a href="mailto:mentorhub.net@gmail.com">Partner With Us</a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Partner With Us</a>
                       </Button>
                     </motion.div>
                   </CardContent>
@@ -708,7 +708,7 @@ export default function App() {
                 <p className="mb-6 text-white/80">Contact us to become part of our growing network of changemakers.</p>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button asChild variant="secondary" size="lg" className="w-full bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <a href="mailto:mentorhub.net@gmail.com">Contact Us</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Contact Us</a>
                   </Button>
                 </motion.div>
               </motion.div>
@@ -722,7 +722,7 @@ export default function App() {
                 <p className="mb-6 text-white/80">Reach out to discuss how we can help you design and implement a successful mentorship program.</p>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button asChild size="lg" className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-orange-500 hover:to-yellow-400 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <a href="mailto:mentorhub.net@gmail.com">Get in Touch</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com">Get in Touch</a>
                   </Button>
                 </motion.div>
               </motion.div>
