@@ -771,16 +771,16 @@ export default function App() {
               { 
                 title: "Get Involved", 
                 links: [
-                  { text: "Become a Mentor", href: "mailto:mentorhub.net@gmail.com" },
-                  { text: "Find a Mentor", href: "mailto:mentorhub.net@gmail.com" },
-                  { text: "Partner With Us", href: "mailto:mentorhub.net@gmail.com" },
-                  { text: "Support Our Mission", href: "mailto:mentorhub.net@gmail.com" }
+                  { text: "Become a Mentor", href: "https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com" },
+                  { text: "Find a Mentor", href: "https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com" },
+                  { text: "Partner With Us", href: "https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com" },
+                  { text: "Support Our Mission", href: "https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com" }
                 ]
               },
               { 
                 title: "Contact", 
                 links: [
-                  { text: "mentorhub.net@gmail.com", href: "mailto:mentorhub.net@gmail.com" },
+                  { text: "mentorhub.net@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=mentorhub.net@gmail.com" },
                   { text: "@ShapeMentorship", href: "#" },
                   { text: "@ShapeOrg", href: "#" }
                 ]
