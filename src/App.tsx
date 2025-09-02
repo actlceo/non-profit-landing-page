@@ -781,7 +781,7 @@ export default function App() {
               { 
                 title: "Contact", 
                 links: [
-                  { text: "hello@shape.org", href: "mailto:hello@shape.org" },
+                  { text: "hello@mentorhub.net", href: "mailto:hello@mentorhub.net" },
                   { text: "@ShapeMentorship", href: "#" },
                   { text: "@ShapeOrg", href: "#" }
                 ]
