@@ -1,7 +1,7 @@
 
-  # Non-Profit Landing Page
+  # Non-Profit Landing Page (Community)
 
-  This is a code bundle for Non-Profit Landing Page. The original project is available at https://www.figma.com/design/lBNKCFyLuXWle41KSBpELb/Non-Profit-Landing-Page.
+  This is a code bundle for Non-Profit Landing Page (Community). The original project is available at https://www.figma.com/design/Z3buN9Xj6qpd3kmxpA6K7T/Non-Profit-Landing-Page--Community-.
 
   ## Running the code
 
