@@ -1,6 +1,10 @@
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 import { Button } from "./components/ui/button";
 import { Card, CardContent } from "./components/ui/card";
+import { MentorSignupForm } from "./components/MentorSignupForm";
+import { ProgramsPage } from "./components/ProgramsPage";
+import { BlogsPage } from "./components/BlogsPage";
+import { Toaster } from "./components/ui/sonner";
 import {
   Lightbulb,
   Users,
@@ -13,8 +17,11 @@ import {
   Sparkles,
   Zap,
   TrendingUp,
+  BookOpen,
+  Clipboard,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { useState } from "react";
 import mentorshipImage from 'figma:asset/24339c3ce987a2ada5acda67aba9464ef7023455.png';
 
 const fadeInUp = {
@@ -32,9 +39,63 @@ const staggerContainer = {
 };
 
 export default function App() {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState<'home' | 'programs' | 'blogs'>('home');
+
   const openEmail = () => {
-    window.open('mailto:mentorhub.net@gmail.com', '_blank');
+    window.open('mailto:actl.ceo@gmail.com', '_blank');
   };
+
+  const openMentorForm = () => {
+    setIsFormOpen(true);
+  };
+
+  const closeMentorForm = () => {
+    setIsFormOpen(false);
+  };
+
+  const navigateToPage = (page: 'home' | 'programs' | 'blogs') => {
+    setCurrentPage(page);
+  };
+
+  const navigateToHome = () => {
+    setCurrentPage('home');
+  };
+
+  // Conditional rendering based on current page
+  if (currentPage === 'programs') {
+    return (
+      <>
+        <ProgramsPage 
+          onBack={navigateToHome}
+          onOpenForm={openMentorForm}
+          onOpenEmail={openEmail}
+        />
+        <MentorSignupForm 
+          isOpen={isFormOpen}
+          onClose={closeMentorForm}
+        />
+        <Toaster />
+      </>
+    );
+  }
+
+  if (currentPage === 'blogs') {
+    return (
+      <>
+        <BlogsPage 
+          onBack={navigateToHome}
+          onOpenForm={openMentorForm}
+          onOpenEmail={openEmail}
+        />
+        <MentorSignupForm 
+          isOpen={isFormOpen}
+          onClose={closeMentorForm}
+        />
+        <Toaster />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
@@ -85,7 +146,8 @@ export default function App() {
         className="fixed top-0 w-full bg-background/80 backdrop-blur-xl border-b border-border/50 z-50"
       >
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <motion.div
+          <motion.button
+            onClick={navigateToHome}
             whileHover={{ scale: 1.05 }}
             className="flex items-center gap-2"
           >
@@ -102,36 +164,78 @@ export default function App() {
             <span className="text-lg font-medium bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
               mentorhub.net
             </span>
-          </motion.div>
+          </motion.button>
           <div className="hidden md:flex items-center gap-6">
-            <motion.a
-              whileHover={{ y: -2 }}
-              href="#about"
-              className="text-foreground hover:text-primary transition-all duration-300"
-            >
-              About Us
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -2 }}
-              href="#vision"
-              className="text-foreground hover:text-primary transition-all duration-300"
-            >
-              Our Vision
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -2 }}
-              href="#commitment"
-              className="text-foreground hover:text-primary transition-all duration-300"
-            >
-              Our Commitment
-            </motion.a>
-            <motion.a
-              whileHover={{ y: -2 }}
-              href="#approach"
-              className="text-foreground hover:text-primary transition-all duration-300"
-            >
-              Our Approach
-            </motion.a>
+            {currentPage === 'home' ? (
+              <>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  href="#about"
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  About Us
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  href="#vision"
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Our Vision
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  href="#commitment"
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Our Commitment
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -2 }}
+                  href="#approach"
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Our Approach
+                </motion.a>
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  onClick={() => navigateToPage('programs')}
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Programs
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  onClick={() => navigateToPage('blogs')}
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Blog
+                </motion.button>
+              </>
+            ) : (
+              <>
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  onClick={() => navigateToPage('home')}
+                  className="text-foreground hover:text-primary transition-all duration-300"
+                >
+                  Home
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  onClick={() => navigateToPage('programs')}
+                  className={`transition-all duration-300 ${currentPage === 'programs' ? 'text-primary' : 'text-foreground hover:text-primary'}`}
+                >
+                  Programs
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -2 }}
+                  onClick={() => navigateToPage('blogs')}
+                  className={`transition-all duration-300 ${currentPage === 'blogs' ? 'text-primary' : 'text-foreground hover:text-primary'}`}
+                >
+                  Blog
+                </motion.button>
+              </>
+            )}
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -216,7 +320,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openEmail}
+                    onClick={openMentorForm}
                     size="lg"
                     className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300"
                   >
@@ -697,6 +801,214 @@ export default function App() {
         </div>
       </section>
 
+      {/* Programs Preview Section */}
+      <section className="py-16 relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-primary/5" />
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="inline-block mb-4"
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto">
+                <Clipboard className="h-8 w-8 text-white" />
+              </div>
+            </motion.div>
+            <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              Our Mentorship Programs
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              Comprehensive programs designed to accelerate entrepreneurial growth at every stage of your journey.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {[
+              {
+                title: "1-on-1 Mentorship",
+                description: "Personalized guidance from experienced entrepreneurs tailored to your specific business needs.",
+                icon: Users,
+                duration: "3-6 months",
+                color: "from-blue-500 to-purple-600"
+              },
+              {
+                title: "Startup Accelerator",
+                description: "Intensive 12-week program for early-stage startups focusing on validation and scaling.",
+                icon: TrendingUp,
+                duration: "12 weeks",
+                color: "from-green-500 to-blue-600"
+              },
+              {
+                title: "Growth Mentorship",
+                description: "Strategic guidance for scaling businesses during rapid growth phases.",
+                icon: Target,
+                duration: "6-12 months",
+                color: "from-purple-500 to-pink-600"
+              }
+            ].map((program, index) => (
+              <motion.div
+                key={program.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
+                  <CardContent className="p-6 text-center">
+                    <div className={`w-12 h-12 bg-gradient-to-r ${program.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
+                      <program.icon className="h-6 w-6 text-white" />
+                    </div>
+                    <h3 className="font-medium mb-3">{program.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-4">{program.description}</p>
+                    <div className="text-xs text-primary font-medium">{program.duration}</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center"
+          >
+            <Button
+              onClick={() => navigateToPage('programs')}
+              size="lg"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-blue-500 shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              Explore All Programs
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Blog Preview Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <motion.div
+              animate={{ rotate: [0, 360] }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="inline-block mb-4"
+            >
+              <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto">
+                <BookOpen className="h-8 w-8 text-white" />
+              </div>
+            </motion.div>
+            <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              Latest Insights & Stories
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              Discover valuable insights, success stories, and practical advice from our community of entrepreneurs and mentors.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {[
+              {
+                title: "The Future of Entrepreneurial Mentorship",
+                excerpt: "Explore how mentorship is evolving in the digital age and what entrepreneurs can expect in 2025.",
+                category: "Industry Insights",
+                readTime: "8 min read",
+                image: "https://images.unsplash.com/photo-1587119582191-818eab81ce6c?w=1080"
+              },
+              {
+                title: "10 Essential Questions for Your Mentor",
+                excerpt: "Maximize your mentorship relationship by asking the right questions that drive meaningful growth.",
+                category: "Mentorship Tips",
+                readTime: "5 min read",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1080"
+              },
+              {
+                title: "From Idea to IPO: Success Stories",
+                excerpt: "Discover how our mentees transformed their startups into industry leaders with strategic guidance.",
+                category: "Success Stories",
+                readTime: "12 min read",
+                image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1080"
+              }
+            ].map((post, index) => (
+              <motion.div
+                key={post.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full overflow-hidden bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
+                  <div className="relative overflow-hidden">
+                    <ImageWithFallback
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-48 object-cover"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
+                        {post.category}
+                      </span>
+                    </div>
+                  </div>
+                  <CardContent className="p-6">
+                    <h3 className="font-medium mb-3 leading-tight line-clamp-2">{post.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{post.excerpt}</p>
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>{post.readTime}</span>
+                      <Button variant="ghost" size="sm" className="text-primary p-0 h-auto">
+                        Read More <ArrowRight className="ml-1 h-3 w-3" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-center"
+          >
+            <Button
+              onClick={() => navigateToPage('blogs')}
+              size="lg"
+              variant="outline"
+              className="border-2 hover:bg-gradient-to-r hover:from-orange-500/5 hover:to-red-500/5 transition-all duration-300"
+            >
+              Read All Articles
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Call to Action Section - For Mentors and Institutions */}
       <section className="py-16 relative">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple-500/5 to-blue-500/5" />
@@ -779,7 +1091,7 @@ export default function App() {
                       whileTap={{ scale: 0.95 }}
                     >
                       <Button
-                        onClick={openEmail}
+                        onClick={openMentorForm}
                         className="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg hover:shadow-xl transition-all duration-300"
                         size="lg"
                       >
@@ -1053,8 +1365,8 @@ export default function App() {
                 title: "Contact",
                 links: [
                   {
-                    text: "mentorhub.net@gmail.com",
-                    href: "mailto:mentorhub.net@gmail.com",
+                    text: "actl.ceo@gmail.com",
+                    href: "mailto:actl.ceo@gmail.com",
                   },
                 ],
               },
@@ -1104,6 +1416,15 @@ export default function App() {
           </motion.div>
         </div>
       </footer>
+
+      {/* Mentor Signup Form */}
+      <MentorSignupForm 
+        isOpen={isFormOpen}
+        onClose={closeMentorForm}
+      />
+
+      {/* Toast Notifications */}
+      <Toaster />
     </div>
   );
 }
