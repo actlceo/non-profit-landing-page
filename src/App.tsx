@@ -43,7 +43,8 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'programs' | 'blogs'>('home');
 
   const openEmail = () => {
-    window.open('mailto:actl.ceo@gmail.com', '_blank');
+    // Open the mentor signup form instead of email
+    setIsFormOpen(true);
   };
 
   const openMentorForm = () => {
@@ -196,6 +197,7 @@ export default function App() {
                 >
                   Our Approach
                 </motion.a>
+                {/**
                 <motion.button
                   whileHover={{ y: -2 }}
                   onClick={() => navigateToPage('programs')}
@@ -210,6 +212,7 @@ export default function App() {
                 >
                   Blog
                 </motion.button>
+                */}
               </>
             ) : (
               <>
@@ -220,6 +223,7 @@ export default function App() {
                 >
                   Home
                 </motion.button>
+                {/**
                 <motion.button
                   whileHover={{ y: -2 }}
                   onClick={() => navigateToPage('programs')}
@@ -234,6 +238,7 @@ export default function App() {
                 >
                   Blog
                 </motion.button>
+                */}
               </>
             )}
             <motion.div
@@ -241,7 +246,7 @@ export default function App() {
               whileTap={{ scale: 0.95 }}
             >
               <Button 
-                onClick={openEmail}
+                onClick={openMentorForm}
                 className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300"
               >
                 Join Us
@@ -333,7 +338,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openEmail}
+                    onClick={openMentorForm}
                     variant="outline"
                     size="lg"
                     className="border-2 hover:bg-gradient-to-r hover:from-primary/5 hover:to-blue-500/5 transition-all duration-300"
@@ -801,7 +806,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Programs Preview Section */}
+      {/** Programs Preview Section - commented out as requested */}
+      {false && (
       <section className="py-16 relative">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-primary/5" />
         <div className="container mx-auto px-4 relative z-10">
@@ -897,8 +903,10 @@ export default function App() {
           </motion.div>
         </div>
       </section>
+      )}
 
-      {/* Blog Preview Section */}
+      {/* Blog Preview Section - commented out as requested */}
+      {false && (
       <section className="py-16">
         <div className="container mx-auto px-4">
           <motion.div
@@ -1008,8 +1016,10 @@ export default function App() {
           </motion.div>
         </div>
       </section>
+      )}
 
-      {/* Call to Action Section - For Mentors and Institutions */}
+      {/* * For Mentors / For Institutions CTA - commented out as requested */}
+      {false && (
       <section className="py-16 relative">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple-500/5 to-blue-500/5" />
         <div className="container mx-auto px-4 relative z-10">
@@ -1197,6 +1207,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Join Us Today Section */}
       <section className="py-16 relative overflow-hidden">
@@ -1263,7 +1274,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openEmail}
+                    onClick={openMentorForm}
                     variant="secondary"
                     size="lg"
                     className="w-full bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300"
@@ -1291,7 +1302,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openEmail}
+                    onClick={openMentorForm}
                     size="lg"
                     className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-orange-500 hover:to-yellow-400 shadow-lg hover:shadow-xl transition-all duration-300"
                   >
@@ -1385,18 +1396,22 @@ export default function App() {
                   {section.title}
                 </h4>
                 <ul className="space-y-2 text-white/70">
-                  {section.links.map((link, linkIndex) => (
-                    <li key={linkIndex}>
-                      <motion.a
-                        whileHover={{ x: 5, color: "#ffffff" }}
-                        transition={{ duration: 0.2 }}
-                        href={link.href}
-                        className="hover:text-white transition-colors"
-                      >
-                        {link.text}
-                      </motion.a>
-                    </li>
-                  ))}
+                  {section.links.map((link, linkIndex) => {
+                    const isMailto = typeof link.href === 'string' && link.href.startsWith('mailto:');
+                    return (
+                      <li key={linkIndex}>
+                        <motion.a
+                          whileHover={{ x: 5, color: "#ffffff" }}
+                          transition={{ duration: 0.2 }}
+                          href={isMailto ? '#' : link.href}
+                          onClick={isMailto ? (e) => { e.preventDefault(); openMentorForm(); } : undefined}
+                          className="hover:text-white transition-colors cursor-pointer"
+                        >
+                          {link.text}
+                        </motion.a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </motion.div>
             ))}
