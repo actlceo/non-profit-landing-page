@@ -1,10 +1,9 @@
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 import { Button } from "./components/ui/button";
 import { Card, CardContent } from "./components/ui/card";
-import { MentorSignupForm } from "./components/MentorSignupForm";
 import { ProgramsPage } from "./components/ProgramsPage";
 import { BlogsPage } from "./components/BlogsPage";
-import { Toaster } from "./components/ui/sonner";
+import { GoogleFormModal } from "./components/GoogleFormModal";
 import {
   Lightbulb,
   Users,
@@ -22,7 +21,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
-import mentorshipImage from 'figma:asset/24339c3ce987a2ada5acda67aba9464ef7023455.png';
+import mentorshipImage from "figma:asset/24339c3ce987a2ada5acda67aba9464ef7023455.png";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -39,61 +38,51 @@ const staggerContainer = {
 };
 
 export default function App() {
+  const [currentPage, setCurrentPage] = useState<"home" | "programs" | "blogs">(
+    "home"
+  );
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'programs' | 'blogs'>('home');
 
-  const openEmail = () => {
-    // Open the mentor signup form instead of email
+  const openGoogleForm = () => {
+    // Open Google Form in a modal/iframe
     setIsFormOpen(true);
   };
 
-  const openMentorForm = () => {
-    setIsFormOpen(true);
-  };
-
-  const closeMentorForm = () => {
+  const closeGoogleForm = () => {
     setIsFormOpen(false);
   };
 
-  const navigateToPage = (page: 'home' | 'programs' | 'blogs') => {
+  const navigateToPage = (page: "home" | "programs" | "blogs") => {
     setCurrentPage(page);
   };
 
   const navigateToHome = () => {
-    setCurrentPage('home');
+    setCurrentPage("home");
   };
 
   // Conditional rendering based on current page
-  if (currentPage === 'programs') {
+  if (currentPage === "programs") {
     return (
       <>
-        <ProgramsPage 
+        <ProgramsPage
           onBack={navigateToHome}
-          onOpenForm={openMentorForm}
-          onOpenEmail={openEmail}
+          onOpenForm={openGoogleForm}
+          onOpenEmail={openGoogleForm}
         />
-        <MentorSignupForm 
-          isOpen={isFormOpen}
-          onClose={closeMentorForm}
-        />
-        <Toaster />
+        <GoogleFormModal isOpen={isFormOpen} onClose={closeGoogleForm} />
       </>
     );
   }
 
-  if (currentPage === 'blogs') {
+  if (currentPage === "blogs") {
     return (
       <>
-        <BlogsPage 
+        <BlogsPage
           onBack={navigateToHome}
-          onOpenForm={openMentorForm}
-          onOpenEmail={openEmail}
+          onOpenForm={openGoogleForm}
+          onOpenEmail={openGoogleForm}
         />
-        <MentorSignupForm 
-          isOpen={isFormOpen}
-          onClose={closeMentorForm}
-        />
-        <Toaster />
+        <GoogleFormModal isOpen={isFormOpen} onClose={closeGoogleForm} />
       </>
     );
   }
@@ -167,7 +156,7 @@ export default function App() {
             </span>
           </motion.button>
           <div className="hidden md:flex items-center gap-6">
-            {currentPage === 'home' ? (
+            {currentPage === "home" ? (
               <>
                 <motion.a
                   whileHover={{ y: -2 }}
@@ -218,7 +207,7 @@ export default function App() {
               <>
                 <motion.button
                   whileHover={{ y: -2 }}
-                  onClick={() => navigateToPage('home')}
+                  onClick={() => navigateToPage("home")}
                   className="text-foreground hover:text-primary transition-all duration-300"
                 >
                   Home
@@ -241,12 +230,9 @@ export default function App() {
                 */}
               </>
             )}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button 
-                onClick={openMentorForm}
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button
+                onClick={openGoogleForm}
                 className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary transition-all duration-300"
               >
                 Join Us
@@ -308,9 +294,8 @@ export default function App() {
                 transition={{ duration: 0.8, delay: 0.5 }}
                 className="text-lg text-muted-foreground mb-8 leading-relaxed"
               >
-                We are a dedicated group of passionate
-                individuals who firmly believe in the
-                transformative power of mentorship as a means of
+                We are a dedicated group of passionate individuals who firmly
+                believe in the transformative power of mentorship as a means of
                 giving back to the entrepreneurial community.
               </motion.p>
 
@@ -325,7 +310,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openMentorForm}
+                    onClick={openGoogleForm}
                     size="lg"
                     className="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-primary shadow-lg hover:shadow-xl transition-all duration-300"
                   >
@@ -338,7 +323,7 @@ export default function App() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openMentorForm}
+                    onClick={openGoogleForm}
                     variant="outline"
                     size="lg"
                     className="border-2 hover:bg-gradient-to-r hover:from-primary/5 hover:to-blue-500/5 transition-all duration-300"
@@ -394,9 +379,7 @@ export default function App() {
                       <div className="text-sm font-medium text-gray-900">
                         1000+
                       </div>
-                      <div className="text-xs text-gray-600">
-                        Mentorships
-                      </div>
+                      <div className="text-xs text-gray-600">Mentorships</div>
                     </div>
                   </div>
                 </motion.div>
@@ -423,9 +406,7 @@ export default function App() {
                       <div className="text-sm font-medium text-gray-900">
                         500+
                       </div>
-                      <div className="text-xs text-gray-600">
-                        Mentors
-                      </div>
+                      <div className="text-xs text-gray-600">Mentors</div>
                     </div>
                   </div>
                 </motion.div>
@@ -462,10 +443,9 @@ export default function App() {
               About Us
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              United by a shared commitment to fostering growth,
-              innovation, and success, we have come together to
-              create a platform that empowers startups and
-              growth-stage companies.
+              United by a shared commitment to fostering growth, innovation, and
+              success, we have come together to create a platform that empowers
+              startups and growth-stage companies.
             </p>
           </motion.div>
 
@@ -484,16 +464,14 @@ export default function App() {
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className="text-lg leading-relaxed"
                 >
-                  We are a dedicated group of passionate
-                  individuals who firmly believe in the
-                  transformative power of mentorship as a means
-                  of giving back to the entrepreneurial
-                  community. United by a shared commitment to
-                  fostering growth, innovation, and success, we
-                  have come together to create a platform that
-                  empowers startups and growth-stage companies
-                  to overcome challenges, achieve milestones,
-                  and realize their full potential.
+                  We are a dedicated group of passionate individuals who firmly
+                  believe in the transformative power of mentorship as a means
+                  of giving back to the entrepreneurial community. United by a
+                  shared commitment to fostering growth, innovation, and
+                  success, we have come together to create a platform that
+                  empowers startups and growth-stage companies to overcome
+                  challenges, achieve milestones, and realize their full
+                  potential.
                 </motion.p>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -502,16 +480,13 @@ export default function App() {
                   transition={{ duration: 0.6, delay: 0.3 }}
                   className="text-lg leading-relaxed"
                 >
-                  As a non-profit organization, our mission is
-                  rooted in the principle of paying it forward.
-                  Each of us has walked the path of
-                  entrepreneurship, experiencing the highs and
-                  lows, learning invaluable lessons along the
-                  way. That is what we have to give. We
-                  recognize the pivotal role mentorship played
-                  in shaping our journeys, and we are committed
-                  to extending the same support to the next
-                  generation of entrepreneurs.
+                  As a non-profit organization, our mission is rooted in the
+                  principle of paying it forward. Each of us has walked the path
+                  of entrepreneurship, experiencing the highs and lows, learning
+                  invaluable lessons along the way. That is what we have to
+                  give. We recognize the pivotal role mentorship played in
+                  shaping our journeys, and we are committed to extending the
+                  same support to the next generation of entrepreneurs.
                 </motion.p>
               </motion.div>
             </motion.div>
@@ -581,15 +556,13 @@ export default function App() {
               className="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/50"
             >
               <p className="text-xl leading-relaxed text-center">
-                We envision a thriving entrepreneurial ecosystem
-                where knowledge, experience, and networks are
-                shared freely to empower businesses, drive
-                innovation, and create sustainable impact.
-                Through structured mentorship, we aim to build a
-                community where entrepreneurs can navigate
-                challenges with confidence, supported by the
-                wisdom and guidance of those who have been in
-                their shoes.
+                We envision a thriving entrepreneurial ecosystem where
+                knowledge, experience, and networks are shared freely to empower
+                businesses, drive innovation, and create sustainable impact.
+                Through structured mentorship, we aim to build a community where
+                entrepreneurs can navigate challenges with confidence, supported
+                by the wisdom and guidance of those who have been in their
+                shoes.
               </p>
             </motion.div>
           </motion.div>
@@ -644,10 +617,9 @@ export default function App() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="text-lg leading-relaxed mb-8"
               >
-                We are committed to creating meaningful
-                connections that drive entrepreneurial success
-                and foster a culture of giving back to the
-                community.
+                We are committed to creating meaningful connections that drive
+                entrepreneurial success and foster a culture of giving back to
+                the community.
               </motion.p>
 
               <motion.div
@@ -693,12 +665,8 @@ export default function App() {
                       <item.icon className="h-5 w-5 text-white" />
                     </motion.div>
                     <div>
-                      <h4 className="font-medium mb-2">
-                        {item.title}
-                      </h4>
-                      <p className="text-muted-foreground">
-                        {item.desc}
-                      </p>
+                      <h4 className="font-medium mb-2">{item.title}</h4>
+                      <p className="text-muted-foreground">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -736,9 +704,9 @@ export default function App() {
               Our Approach
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Our mentorship program is designed to be more than
-              just guidance—it's a partnership rooted in trust,
-              collaboration, and mutual growth.
+              Our mentorship program is designed to be more than just
+              guidance—it's a partnership rooted in trust, collaboration, and
+              mutual growth.
             </p>
           </motion.div>
 
@@ -755,13 +723,11 @@ export default function App() {
               className="bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/60"
             >
               <p className="text-lg leading-relaxed text-center">
-                We work closely with mentees to understand their
-                unique needs, match them with the right mentors,
-                and provide ongoing support to ensure success.
-                Our focus is not only on immediate
-                problem-solving but also on enabling mentees to
-                develop the skills, strategies, and confidence
-                needed for long-term growth.
+                We work closely with mentees to understand their unique needs,
+                match them with the right mentors, and provide ongoing support
+                to ensure success. Our focus is not only on immediate
+                problem-solving but also on enabling mentees to develop the
+                skills, strategies, and confidence needed for long-term growth.
               </p>
             </motion.div>
           </motion.div>
@@ -808,405 +774,421 @@ export default function App() {
 
       {/** Programs Preview Section - commented out as requested */}
       {false && (
-      <section className="py-16 relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-primary/5" />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12"
-          >
-            <motion.div
-              animate={{ scale: [1, 1.1, 1] }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="inline-block mb-4"
-            >
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto">
-                <Clipboard className="h-8 w-8 text-white" />
-              </div>
-            </motion.div>
-            <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Our Mentorship Programs
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Comprehensive programs designed to accelerate entrepreneurial growth at every stage of your journey.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {[
-              {
-                title: "1-on-1 Mentorship",
-                description: "Personalized guidance from experienced entrepreneurs tailored to your specific business needs.",
-                icon: Users,
-                duration: "3-6 months",
-                color: "from-blue-500 to-purple-600"
-              },
-              {
-                title: "Startup Accelerator",
-                description: "Intensive 12-week program for early-stage startups focusing on validation and scaling.",
-                icon: TrendingUp,
-                duration: "12 weeks",
-                color: "from-green-500 to-blue-600"
-              },
-              {
-                title: "Growth Mentorship",
-                description: "Strategic guidance for scaling businesses during rapid growth phases.",
-                icon: Target,
-                duration: "6-12 months",
-                color: "from-purple-500 to-pink-600"
-              }
-            ].map((program, index) => (
-              <motion.div
-                key={program.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-              >
-                <Card className="h-full bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <CardContent className="p-6 text-center">
-                    <div className={`w-12 h-12 bg-gradient-to-r ${program.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}>
-                      <program.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="font-medium mb-3">{program.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">{program.description}</p>
-                    <div className="text-xs text-primary font-medium">{program.duration}</div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center"
-          >
-            <Button
-              onClick={() => navigateToPage('programs')}
-              size="lg"
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-blue-500 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              Explore All Programs
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-      )}
-
-      {/* Blog Preview Section - commented out as requested */}
-      {false && (
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12"
-          >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="inline-block mb-4"
-            >
-              <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto">
-                <BookOpen className="h-8 w-8 text-white" />
-              </div>
-            </motion.div>
-            <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-              Latest Insights & Stories
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Discover valuable insights, success stories, and practical advice from our community of entrepreneurs and mentors.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {[
-              {
-                title: "The Future of Entrepreneurial Mentorship",
-                excerpt: "Explore how mentorship is evolving in the digital age and what entrepreneurs can expect in 2025.",
-                category: "Industry Insights",
-                readTime: "8 min read",
-                image: "https://images.unsplash.com/photo-1587119582191-818eab81ce6c?w=1080"
-              },
-              {
-                title: "10 Essential Questions for Your Mentor",
-                excerpt: "Maximize your mentorship relationship by asking the right questions that drive meaningful growth.",
-                category: "Mentorship Tips",
-                readTime: "5 min read",
-                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1080"
-              },
-              {
-                title: "From Idea to IPO: Success Stories",
-                excerpt: "Discover how our mentees transformed their startups into industry leaders with strategic guidance.",
-                category: "Success Stories",
-                readTime: "12 min read",
-                image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1080"
-              }
-            ].map((post, index) => (
-              <motion.div
-                key={post.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-              >
-                <Card className="h-full overflow-hidden bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <div className="relative overflow-hidden">
-                    <ImageWithFallback
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="font-medium mb-3 leading-tight line-clamp-2">{post.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
-                      <span>{post.readTime}</span>
-                      <Button variant="ghost" size="sm" className="text-primary p-0 h-auto">
-                        Read More <ArrowRight className="ml-1 h-3 w-3" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center"
-          >
-            <Button
-              onClick={() => navigateToPage('blogs')}
-              size="lg"
-              variant="outline"
-              className="border-2 hover:bg-gradient-to-r hover:from-orange-500/5 hover:to-red-500/5 transition-all duration-300"
-            >
-              Read All Articles
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-      )}
-
-      {/* * For Mentors / For Institutions CTA - commented out as requested */}
-      {false && (
-      <section className="py-16 relative">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple-500/5 to-blue-500/5" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* For Mentors */}
+        <section className="py-16 relative">
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-primary/5" />
+          <div className="container mx-auto px-4 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              className="text-center mb-12"
             >
               <motion.div
-                whileHover={{ y: -10, scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-                className="h-full"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="inline-block mb-4"
               >
-                <Card className="h-full bg-gradient-to-br from-white/90 to-white/60 backdrop-blur-xl border-white/50 shadow-2xl hover:shadow-3xl transition-all duration-300">
-                  <CardContent className="p-8 h-full flex flex-col">
-                    <div className="text-center mb-6">
-                      <motion.div
-                        animate={{ scale: [1, 1.1, 1] }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="inline-block mb-4"
-                      >
-                        <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
-                          <UserPlus className="h-8 w-8 text-white" />
-                        </div>
-                      </motion.div>
-                      <h3 className="text-2xl font-medium mb-4 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
-                        For Mentors
-                      </h3>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-lg leading-relaxed mb-6">
-                        Are you a seasoned entrepreneur or
-                        professional who believes in the power
-                        of mentorship to transform lives? Join
-                        us in our mission to give back to the
-                        entrepreneurial community and help the
-                        next generation of businesses succeed.
-                      </p>
-                      <div className="space-y-4 mb-6">
-                        {[
-                          "The satisfaction of giving back to the community that once supported you.",
-                          "Opportunities to stay connected with emerging trends and fresh ideas.",
-                          "A chance to build lasting relationships with driven entrepreneurs.",
-                        ].map((benefit, index) => (
-                          <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                              duration: 0.5,
-                              delay: index * 0.1,
-                            }}
-                            className="flex items-start gap-3"
-                          >
-                            <ArrowRight className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                            <p className="text-muted-foreground">
-                              {benefit}
-                            </p>
-                          </motion.div>
-                        ))}
-                      </div>
-                      <p className="text-lg leading-relaxed mb-6">
-                        Your experience could be the key to
-                        unlocking someone else's potential.
-                        Come, be the guiding light for those
-                        navigating the entrepreneurial journey.
-                      </p>
-                    </div>
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button
-                        onClick={openMentorForm}
-                        className="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg hover:shadow-xl transition-all duration-300"
-                        size="lg"
-                      >
-                        Become a Mentor
-                      </Button>
-                    </motion.div>
-                  </CardContent>
-                </Card>
+                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto">
+                  <Clipboard className="h-8 w-8 text-white" />
+                </div>
               </motion.div>
+              <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Our Mentorship Programs
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                Comprehensive programs designed to accelerate entrepreneurial
+                growth at every stage of your journey.
+              </p>
             </motion.div>
 
-            {/* For Institutions */}
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {[
+                {
+                  title: "1-on-1 Mentorship",
+                  description:
+                    "Personalized guidance from experienced entrepreneurs tailored to your specific business needs.",
+                  icon: Users,
+                  duration: "3-6 months",
+                  color: "from-blue-500 to-purple-600",
+                },
+                {
+                  title: "Startup Accelerator",
+                  description:
+                    "Intensive 12-week program for early-stage startups focusing on validation and scaling.",
+                  icon: TrendingUp,
+                  duration: "12 weeks",
+                  color: "from-green-500 to-blue-600",
+                },
+                {
+                  title: "Growth Mentorship",
+                  description:
+                    "Strategic guidance for scaling businesses during rapid growth phases.",
+                  icon: Target,
+                  duration: "6-12 months",
+                  color: "from-purple-500 to-pink-600",
+                },
+              ].map((program, index) => (
+                <motion.div
+                  key={program.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                >
+                  <Card className="h-full bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
+                    <CardContent className="p-6 text-center">
+                      <div
+                        className={`w-12 h-12 bg-gradient-to-r ${program.color} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg`}
+                      >
+                        <program.icon className="h-6 w-6 text-white" />
+                      </div>
+                      <h3 className="font-medium mb-3">{program.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        {program.description}
+                      </p>
+                      <div className="text-xs text-primary font-medium">
+                        {program.duration}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="text-center"
+            >
+              <Button
+                onClick={() => navigateToPage("programs")}
+                size="lg"
+                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-blue-500 shadow-lg hover:shadow-xl transition-all duration-300"
+              >
+                Explore All Programs
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* Blog Preview Section - commented out as requested */}
+      {false && (
+        <section className="py-16">
+          <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.8 }}
+              className="text-center mb-12"
             >
               <motion.div
-                whileHover={{ y: -10, scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-                className="h-full"
+                animate={{ rotate: [0, 360] }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="inline-block mb-4"
               >
-                <Card className="h-full bg-gradient-to-br from-white/90 to-white/60 backdrop-blur-xl border-white/50 shadow-2xl hover:shadow-3xl transition-all duration-300">
-                  <CardContent className="p-8 h-full flex flex-col">
-                    <div className="text-center mb-6">
-                      <motion.div
-                        animate={{ rotate: [0, 10, -10, 0] }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="inline-block mb-4"
-                      >
-                        <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
-                          <Building className="h-8 w-8 text-white" />
-                        </div>
-                      </motion.div>
-                      <h3 className="text-2xl font-medium mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                        For Institutions
-                      </h3>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-lg leading-relaxed mb-6">
-                        We believe that mentorship can drive
-                        excellence, innovation, and growth
-                        within organizations and communities.
-                        Our team collaborates with
-                        institutions—universities, incubators,
-                        corporates, and industry associations—to
-                        establish robust mentorship programs.
-                      </p>
-                      <div className="space-y-4 mb-6">
-                        {[
-                          "Set up structured mentorship frameworks to empower their members or participants.",
-                          "Access a pool of experienced mentors from diverse industries.",
-                          "Leverage our expertise in creating impactful mentor-mentee relationships and measuring success.",
-                        ].map((benefit, index) => (
-                          <motion.div
-                            key={index}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{
-                              duration: 0.5,
-                              delay: index * 0.1,
-                            }}
-                            className="flex items-start gap-3"
-                          >
-                            <ArrowRight className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                            <p className="text-muted-foreground">
-                              {benefit}
-                            </p>
-                          </motion.div>
-                        ))}
-                      </div>
-                      <p className="text-lg leading-relaxed mb-6">
-                        Whether you're a university looking to
-                        support student entrepreneurs, a
-                        corporate aiming to nurture
-                        intrapreneurs, or an incubator seeking
-                        to enhance your offerings, we're here to
-                        help.
-                      </p>
-                    </div>
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Button
-                        onClick={openEmail}
-                        className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-pink-600 hover:to-purple-500 shadow-lg hover:shadow-xl transition-all duration-300"
-                        size="lg"
-                      >
-                        Partner With Us
-                      </Button>
-                    </motion.div>
-                  </CardContent>
-                </Card>
+                <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto">
+                  <BookOpen className="h-8 w-8 text-white" />
+                </div>
               </motion.div>
+              <h2 className="text-3xl md:text-4xl font-medium mb-4 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                Latest Insights & Stories
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                Discover valuable insights, success stories, and practical
+                advice from our community of entrepreneurs and mentors.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {[
+                {
+                  title: "The Future of Entrepreneurial Mentorship",
+                  excerpt:
+                    "Explore how mentorship is evolving in the digital age and what entrepreneurs can expect in 2025.",
+                  category: "Industry Insights",
+                  readTime: "8 min read",
+                  image:
+                    "https://images.unsplash.com/photo-1587119582191-818eab81ce6c?w=1080",
+                },
+                {
+                  title: "10 Essential Questions for Your Mentor",
+                  excerpt:
+                    "Maximize your mentorship relationship by asking the right questions that drive meaningful growth.",
+                  category: "Mentorship Tips",
+                  readTime: "5 min read",
+                  image:
+                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1080",
+                },
+                {
+                  title: "From Idea to IPO: Success Stories",
+                  excerpt:
+                    "Discover how our mentees transformed their startups into industry leaders with strategic guidance.",
+                  category: "Success Stories",
+                  readTime: "12 min read",
+                  image:
+                    "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1080",
+                },
+              ].map((post, index) => (
+                <motion.div
+                  key={post.title}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                >
+                  <Card className="h-full overflow-hidden bg-white/80 backdrop-blur-xl border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300">
+                    <div className="relative overflow-hidden">
+                      <ImageWithFallback
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-48 object-cover"
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium">
+                          {post.category}
+                        </span>
+                      </div>
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="font-medium mb-3 leading-tight line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
+                        <span>{post.readTime}</span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-primary p-0 h-auto"
+                        >
+                          Read More <ArrowRight className="ml-1 h-3 w-3" />
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="text-center"
+            >
+              <Button
+                onClick={() => navigateToPage("blogs")}
+                size="lg"
+                variant="outline"
+                className="border-2 hover:bg-gradient-to-r hover:from-orange-500/5 hover:to-red-500/5 transition-all duration-300"
+              >
+                Read All Articles
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* * For Mentors / For Institutions CTA - commented out as requested */}
+      {false && (
+        <section className="py-16 relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-purple-500/5 to-blue-500/5" />
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-8">
+              {/* For Mentors */}
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <motion.div
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                  className="h-full"
+                >
+                  <Card className="h-full bg-gradient-to-br from-white/90 to-white/60 backdrop-blur-xl border-white/50 shadow-2xl hover:shadow-3xl transition-all duration-300">
+                    <CardContent className="p-8 h-full flex flex-col">
+                      <div className="text-center mb-6">
+                        <motion.div
+                          animate={{ scale: [1, 1.1, 1] }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="inline-block mb-4"
+                        >
+                          <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
+                            <UserPlus className="h-8 w-8 text-white" />
+                          </div>
+                        </motion.div>
+                        <h3 className="text-2xl font-medium mb-4 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+                          For Mentors
+                        </h3>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-lg leading-relaxed mb-6">
+                          Are you a seasoned entrepreneur or professional who
+                          believes in the power of mentorship to transform
+                          lives? Join us in our mission to give back to the
+                          entrepreneurial community and help the next generation
+                          of businesses succeed.
+                        </p>
+                        <div className="space-y-4 mb-6">
+                          {[
+                            "The satisfaction of giving back to the community that once supported you.",
+                            "Opportunities to stay connected with emerging trends and fresh ideas.",
+                            "A chance to build lasting relationships with driven entrepreneurs.",
+                          ].map((benefit, index) => (
+                            <motion.div
+                              key={index}
+                              initial={{ opacity: 0, x: -20 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true }}
+                              transition={{
+                                duration: 0.5,
+                                delay: index * 0.1,
+                              }}
+                              className="flex items-start gap-3"
+                            >
+                              <ArrowRight className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                              <p className="text-muted-foreground">{benefit}</p>
+                            </motion.div>
+                          ))}
+                        </div>
+                        <p className="text-lg leading-relaxed mb-6">
+                          Your experience could be the key to unlocking someone
+                          else's potential. Come, be the guiding light for those
+                          navigating the entrepreneurial journey.
+                        </p>
+                      </div>
+                      <motion.div
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <Button
+                          onClick={openGoogleForm}
+                          className="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg hover:shadow-xl transition-all duration-300"
+                          size="lg"
+                        >
+                          Become a Mentor
+                        </Button>
+                      </motion.div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </motion.div>
+
+              {/* For Institutions */}
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              >
+                <motion.div
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                  className="h-full"
+                >
+                  <Card className="h-full bg-gradient-to-br from-white/90 to-white/60 backdrop-blur-xl border-white/50 shadow-2xl hover:shadow-3xl transition-all duration-300">
+                    <CardContent className="p-8 h-full flex flex-col">
+                      <div className="text-center mb-6">
+                        <motion.div
+                          animate={{ rotate: [0, 10, -10, 0] }}
+                          transition={{
+                            duration: 3,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="inline-block mb-4"
+                        >
+                          <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
+                            <Building className="h-8 w-8 text-white" />
+                          </div>
+                        </motion.div>
+                        <h3 className="text-2xl font-medium mb-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                          For Institutions
+                        </h3>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-lg leading-relaxed mb-6">
+                          We believe that mentorship can drive excellence,
+                          innovation, and growth within organizations and
+                          communities. Our team collaborates with
+                          institutions—universities, incubators, corporates, and
+                          industry associations—to establish robust mentorship
+                          programs.
+                        </p>
+                        <div className="space-y-4 mb-6">
+                          {[
+                            "Set up structured mentorship frameworks to empower their members or participants.",
+                            "Access a pool of experienced mentors from diverse industries.",
+                            "Leverage our expertise in creating impactful mentor-mentee relationships and measuring success.",
+                          ].map((benefit, index) => (
+                            <motion.div
+                              key={index}
+                              initial={{ opacity: 0, x: -20 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true }}
+                              transition={{
+                                duration: 0.5,
+                                delay: index * 0.1,
+                              }}
+                              className="flex items-start gap-3"
+                            >
+                              <ArrowRight className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                              <p className="text-muted-foreground">{benefit}</p>
+                            </motion.div>
+                          ))}
+                        </div>
+                        <p className="text-lg leading-relaxed mb-6">
+                          Whether you're a university looking to support student
+                          entrepreneurs, a corporate aiming to nurture
+                          intrapreneurs, or an incubator seeking to enhance your
+                          offerings, we're here to help.
+                        </p>
+                      </div>
+                      <motion.div
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <Button
+                          onClick={openEmail}
+                          className="w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-pink-600 hover:to-purple-500 shadow-lg hover:shadow-xl transition-all duration-300"
+                          size="lg"
+                        >
+                          Partner With Us
+                        </Button>
+                      </motion.div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
       )}
 
       {/* Join Us Today Section */}
@@ -1244,10 +1226,9 @@ export default function App() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-lg text-white/90 mb-8"
             >
-              Together, we can build a thriving entrepreneurial
-              ecosystem where mentorship becomes the cornerstone
-              of success. Let's inspire, guide, and empower the
-              leaders of tomorrow!
+              Together, we can build a thriving entrepreneurial ecosystem where
+              mentorship becomes the cornerstone of success. Let's inspire,
+              guide, and empower the leaders of tomorrow!
             </motion.p>
 
             <motion.div
@@ -1262,19 +1243,17 @@ export default function App() {
                 transition={{ duration: 0.3 }}
                 className="bg-white/20 backdrop-blur-xl border border-white/30 p-8 rounded-3xl"
               >
-                <h3 className="text-xl font-medium mb-4">
-                  Mentors
-                </h3>
+                <h3 className="text-xl font-medium mb-4">Mentors</h3>
                 <p className="mb-6 text-white/80">
-                  Contact us to become part of our growing
-                  network of changemakers.
+                  Contact us to become part of our growing network of
+                  changemakers.
                 </p>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openMentorForm}
+                    onClick={openGoogleForm}
                     variant="secondary"
                     size="lg"
                     className="w-full bg-white text-primary hover:bg-white/90 shadow-lg hover:shadow-xl transition-all duration-300"
@@ -1289,20 +1268,17 @@ export default function App() {
                 transition={{ duration: 0.3 }}
                 className="bg-white/20 backdrop-blur-xl border border-white/30 p-8 rounded-3xl"
               >
-                <h3 className="text-xl font-medium mb-4">
-                  Institutions
-                </h3>
+                <h3 className="text-xl font-medium mb-4">Institutions</h3>
                 <p className="mb-6 text-white/80">
-                  Reach out to discuss how we can help you
-                  design and implement a successful mentorship
-                  program.
+                  Reach out to discuss how we can help you design and implement
+                  a successful mentorship program.
                 </p>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    onClick={openMentorForm}
+                    onClick={openGoogleForm}
                     size="lg"
                     className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-orange-500 hover:to-yellow-400 shadow-lg hover:shadow-xl transition-all duration-300"
                   >
@@ -1344,9 +1320,9 @@ export default function App() {
                 </span>
               </div>
               <p className="text-white/70 mb-4">
-                Empowering entrepreneurs through meaningful
-                mentorship connections and fostering a thriving
-                ecosystem of growth and innovation.
+                Empowering entrepreneurs through meaningful mentorship
+                connections and fostering a thriving ecosystem of growth and
+                innovation.
               </p>
             </motion.div>
 
@@ -1392,19 +1368,26 @@ export default function App() {
                   delay: sectionIndex * 0.1,
                 }}
               >
-                <h4 className="font-medium mb-4">
-                  {section.title}
-                </h4>
+                <h4 className="font-medium mb-4">{section.title}</h4>
                 <ul className="space-y-2 text-white/70">
                   {section.links.map((link, linkIndex) => {
-                    const isMailto = typeof link.href === 'string' && link.href.startsWith('mailto:');
+                    const isMailto =
+                      typeof link.href === "string" &&
+                      link.href.startsWith("mailto:");
                     return (
                       <li key={linkIndex}>
                         <motion.a
                           whileHover={{ x: 5, color: "#ffffff" }}
                           transition={{ duration: 0.2 }}
-                          href={isMailto ? '#' : link.href}
-                          onClick={isMailto ? (e) => { e.preventDefault(); openMentorForm(); } : undefined}
+                          href={isMailto ? "#" : link.href}
+                          onClick={
+                            isMailto
+                              ? (e) => {
+                                  e.preventDefault();
+                                  openGoogleForm();
+                                }
+                              : undefined
+                          }
                           className="hover:text-white transition-colors cursor-pointer"
                         >
                           {link.text}
@@ -1425,21 +1408,15 @@ export default function App() {
             className="border-t border-white/20 mt-8 pt-8 text-center text-white/60"
           >
             <p>
-              &copy; 2025 mentorhub.net. All rights reserved. | Privacy
-              Policy | Terms of Service
+              &copy; 2025 mentorhub.net. All rights reserved. | Privacy Policy |
+              Terms of Service
             </p>
           </motion.div>
         </div>
       </footer>
 
-      {/* Mentor Signup Form */}
-      <MentorSignupForm 
-        isOpen={isFormOpen}
-        onClose={closeMentorForm}
-      />
-
-      {/* Toast Notifications */}
-      <Toaster />
+      {/* Google Form Modal */}
+      <GoogleFormModal isOpen={isFormOpen} onClose={closeGoogleForm} />
     </div>
   );
 }
